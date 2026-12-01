@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunglow Garden — a gardening game</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="sun">☀</span>
+      <div>
+        <h1>Sunglow Garden</h1>
+        <p class="tagline">Plant · Water · Harvest — make the season bloom</p>
+      </div>
+    </div>
+    <div id="season-panel" class="panel" title="Season calendar">
+      <div class="season-row"><span id="season-name">☀ Summer</span><span id="weather">Clear skies</span></div>
+      <div id="calendar" class="calendar" aria-label="Season calendar"></div>
+      <div class="season-row small"><span id="day-label">Day 1 of 7</span><span id="goal-label">Season goal: 200 coins</span></div>
+    </div>
+    <div id="wallet" class="panel">
+      <div class="coins">🪙 <span id="coins">30</span> coins</div>
+      <div class="small">Harvested: <span id="harvest-count">0</span> · Level <span id="garden-level">1</span></div>
+      <div id="goal-bar"><div id="goal-fill"></div></div>
+    </div>
+  </header>
+
+  <div id="middle">
+    <aside id="tools" class="panel">
+      <h2>Tools</h2>
+      <div id="tool-list"></div>
+      <h2>Seeds</h2>
+      <div id="seed-list"></div>
+      <p class="hint">Click a seed, then click a bed to plant it. Click a bed with the watering can to water it.</p>
+    </aside>
+
+    <main id="garden-wrap">
+      <canvas id="garden" width="860" height="560" aria-label="Garden beds"></canvas>
+      <div id="plot-tip" class="hidden"></div>
+      <div id="toast"></div>
+    </main>
+
+    <aside id="side" class="panel">
+      <h2>Shop &amp; Upgrades</h2>
+      <div id="shop-list"></div>
+      <h2>Harvest Basket</h2>
+      <div id="basket"></div>
+      <div id="buttons">
+        <button id="end-day" class="primary">🌙 End Day (N)</button>
+        <button id="sell-all" class="primary">💰 Sell All Harvest (S)</button>
+        <button id="mute" class="ghost">🔊 Sound on</button>
+        <button id="restart" class="ghost">↺ New Garden</button>
+      </div>
+    </aside>
+  </div>
+
+  <footer id="bottombar">
+    <div id="log">Welcome to Sunglow Garden! Pick a seed and plant your first bed.</div>
+    <div id="controls">Mouse: plant / water / harvest · <b>1–5</b> seeds · <b>W</b> water · <b>H</b> harvest · <b>X</b> clear weeds · <b>N</b> end day · <b>S</b> sell all</div>
+  </footer>
+
+  <div id="overlay" class="hidden">
+    <div id="overlay-card">
+      <h2 id="overlay-title"></h2>
+      <p id="overlay-text"></p>
+      <button id="overlay-button" class="primary">Keep Gardening</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
