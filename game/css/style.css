@@ -1,0 +1,109 @@
+/* Sunglow Garden — page and HUD styling. Warm soil palette, beds stay the hero. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  background: #2e4a2f;
+  color: #2b2118;
+  overflow: hidden;
+}
+#app {
+  width: 1280px; height: 720px; margin: 0 auto;
+  background: linear-gradient(180deg, #fdf6d8 0%, #f7e9b8 55%, #eed9a0 100%);
+  display: flex; flex-direction: column;
+  box-shadow: 0 0 0 4px #1d331e;
+}
+.panel {
+  background: #fff8e1; border: 2px solid #b98a4a; border-radius: 10px;
+  padding: 8px 10px;
+}
+h2 { font-size: 14px; color: #6b4a1f; margin: 6px 0 4px; letter-spacing: .4px; }
+h2:first-child { margin-top: 0; }
+
+/* ---- top bar ---- */
+#topbar { display: flex; gap: 10px; padding: 8px 10px 4px; align-items: stretch; }
+.brand { display: flex; gap: 8px; align-items: center; min-width: 250px; }
+.brand .sun { font-size: 40px; line-height: 1; }
+.brand h1 { font-size: 26px; color: #4a6b1f; line-height: 1; }
+.brand .tagline { font-size: 11px; color: #8a6a3a; margin-top: 3px; }
+#season-panel { flex: 1; }
+.season-row { display: flex; justify-content: space-between; font-size: 14px; font-weight: bold; color: #4a6b1f; }
+.season-row.small { font-size: 11px; font-weight: normal; color: #8a6a3a; margin-top: 3px; }
+.calendar { display: flex; gap: 3px; margin-top: 4px; }
+.cal-day {
+  flex: 1; text-align: center; font-size: 11px; font-weight: bold;
+  padding: 3px 0; border-radius: 5px; background: #e8d9a8; color: #6b4a1f;
+  border: 1px solid #d4bd7d;
+}
+.cal-day.today { background: #ffb703; color: #3a2a00; outline: 2px solid #e07b00; }
+.cal-day.done { background: #a7c957; color: #2e4a1f; }
+#wallet { min-width: 190px; text-align: right; }
+.coins { font-size: 20px; font-weight: bold; color: #8a6a00; }
+.coins span { color: #b8860b; }
+#wallet .small { font-size: 11px; color: #8a6a3a; margin: 2px 0; }
+#goal-bar { height: 10px; background: #e8d9a8; border-radius: 5px; overflow: hidden; border: 1px solid #d4bd7d; }
+#goal-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ffb703, #fb8500); transition: width .4s; }
+
+/* ---- middle row ---- */
+#middle { display: flex; gap: 10px; padding: 4px 10px; flex: 1; min-height: 0; }
+#tools { width: 190px; overflow-y: auto; }
+#side { width: 210px; overflow-y: auto; }
+#garden-wrap { flex: 1; position: relative; }
+#garden {
+  width: 100%; height: 100%; display: block; border-radius: 12px;
+  border: 3px solid #6b4a1f; background: #7fb069; cursor: pointer;
+  box-shadow: inset 0 0 30px rgba(0,0,0,.18);
+}
+.tool-btn, .seed-btn, .shop-btn {
+  display: flex; justify-content: space-between; align-items: center;
+  width: 100%; text-align: left; padding: 6px 8px; margin-bottom: 4px;
+  border: 2px solid #d4bd7d; border-radius: 8px; background: #fffdf4;
+  font-family: inherit; font-size: 12px; font-weight: bold; color: #4a3419; cursor: pointer;
+}
+.tool-btn:hover, .seed-btn:hover, .shop-btn:hover { border-color: #e07b00; background: #fff3cf; }
+.tool-btn.selected, .seed-btn.selected { border-color: #e07b00; background: #ffe08a; outline: 2px solid #e07b00; }
+.tool-btn .key, .seed-btn .key { font-size: 10px; color: #8a6a3a; border: 1px solid #d4bd7d; border-radius: 3px; padding: 0 4px; }
+.seed-btn .price { color: #b8860b; }
+.seed-btn:disabled, .shop-btn:disabled { opacity: .45; cursor: not-allowed; }
+.hint { font-size: 11px; color: #8a6a3a; line-height: 1.4; margin-top: 6px; }
+#basket { font-size: 12px; line-height: 1.7; min-height: 58px; }
+#basket .empty { color: #8a6a3a; font-style: italic; }
+#buttons { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+button.primary, button.ghost {
+  font-family: inherit; font-size: 13px; font-weight: bold; border-radius: 8px;
+  padding: 8px; cursor: pointer; border: 2px solid #6b4a1f;
+}
+button.primary { background: #ffb703; color: #3a2a00; }
+button.primary:hover { background: #fb8500; color: #fff; }
+button.ghost { background: #fffdf4; color: #6b4a1f; }
+button.ghost:hover { background: #ffe08a; }
+
+/* ---- bottom bar / toast / overlay ---- */
+#bottombar {
+  display: flex; justify-content: space-between; gap: 12px;
+  padding: 6px 12px 8px; font-size: 12px; color: #5a4326;
+}
+#log { font-weight: bold; color: #4a6b1f; }
+#controls { color: #8a6a3a; }
+#plot-tip {
+  position: absolute; pointer-events: none; background: rgba(43,33,24,.92); color: #fff8e1;
+  font-size: 12px; padding: 6px 9px; border-radius: 8px; max-width: 260px; line-height: 1.4;
+}
+#toast {
+  position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+  background: #4a6b1f; color: #fff; font-weight: bold; font-size: 14px;
+  padding: 7px 16px; border-radius: 20px; opacity: 0; transition: opacity .3s;
+  pointer-events: none; box-shadow: 0 3px 10px rgba(0,0,0,.35); white-space: nowrap;
+}
+#toast.show { opacity: 1; }
+.hidden { display: none !important; }
+#overlay {
+  position: absolute; inset: 0; background: rgba(30,45,20,.55);
+  display: flex; align-items: center; justify-content: center; z-index: 10;
+}
+#overlay-card {
+  background: #fff8e1; border: 3px solid #b98a4a; border-radius: 14px;
+  padding: 24px 30px; max-width: 460px; text-align: center;
+}
+#overlay-card h2 { font-size: 22px; margin-bottom: 8px; }
+#overlay-card p { font-size: 14px; line-height: 1.5; margin-bottom: 14px; color: #4a3419; }
